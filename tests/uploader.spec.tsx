@@ -984,6 +984,13 @@ describe('uploader', () => {
     );
 
     test(
+      'ignores empty entries from a trailing comma',
+      '.png,',
+      [{ name: 'unaccepted' }, { name: 'accepted.png' }],
+      1,
+    );
+
+    test(
       'support .png',
       '.png',
       [

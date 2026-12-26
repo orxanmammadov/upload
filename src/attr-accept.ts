@@ -13,6 +13,10 @@ export default (file: RcFile, acceptedFiles: string | string[]) => {
     return acceptedFilesArray.some(type => {
       const validType = type.trim();
       const lowerValidType = validType.toLowerCase();
+      // e.g. '.png,': an empty entry would match files without a MIME type
+      if (!validType) {
+        return false;
+      }
       // This is something like */*,*  allow all files
       if (/^\*(\/\*)?$/.test(validType)) {
         return true;
